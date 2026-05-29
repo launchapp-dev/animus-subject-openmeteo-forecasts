@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openmeteo-forecasts"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open-Meteo weather forecasts subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openmeteo-forecasts"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openmeteo.forecast/list",
+  "openmeteo.forecast/get",
+  "openmeteo.forecast/schema",
+  "health/check",
+]
+subject_kinds = ["openmeteo.forecast"]
+
+[[env]]
+key = "OPENMETEO_LATITUDE"
+description = "Optional latitude. Defaults to 37.7749."
+required = false
+
+[[env]]
+key = "OPENMETEO_LONGITUDE"
+description = "Optional longitude. Defaults to -122.4194."
+required = false
+
+[[env]]
+key = "OPENMETEO_LOCATION_LABEL"
+description = "Optional human-readable location label."
+required = false
+
+[[env]]
+key = "OPENMETEO_TIMEZONE"
+description = "Optional timezone. Defaults to auto."
+required = false
+
+[[env]]
+key = "OPENMETEO_TEMPERATURE_UNIT"
+description = "Optional temperature unit. Defaults to celsius."
+required = false
+
+[[env]]
+key = "OPENMETEO_FORECAST_DAYS"
+description = "Optional forecast days from 1 to 16. Defaults to 3."
+required = false
+
+[[env]]
+key = "OPENMETEO_API_URL"
+description = "Optional Open-Meteo API base URL. Defaults to https://api.open-meteo.com/v1."
+required = false
+
+[[env]]
+key = "OPENMETEO_LOCAL_QUERY"
+description = "Optional local text query applied to forecasts after fetch."
+required = false
+
+[[env]]
+key = "OPENMETEO_LIMIT"
+description = "Optional maximum forecast count from 1 to 16. Defaults to forecast days."
+required = false
